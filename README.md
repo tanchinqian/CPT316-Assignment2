@@ -12,6 +12,20 @@ The C++ simulator publishes two rooms' temperatures to a local MQTT broker. Node
 
 ## Run locally
 
+### One command (macOS/Linux)
+
+With Python 3, Mosquitto (including `mosquitto_pub`), Node-RED and a C++ compiler installed, run:
+
+```bash
+python3 run.py
+```
+
+The launcher compiles the simulator, starts the broker and backend, waits for the dashboard history API, then starts publishing. Open http://localhost:1880/monitor. Press **Ctrl+C** to stop the services it started. Startup failures also clean up those services. Logs appear in the same terminal.
+
+Stop any previously started project terminals or broker service first: ports 1883, 8000 and 1880 must be free. Existing SQLite readings are preserved. The launcher also searches common Homebrew locations for Mosquitto.
+
+### Separate terminals
+
 The scaffold expects Mosquitto and its `mosquitto_pub` client, Node-RED, Python 3 and a C++ compiler. Start the following in separate terminals from this folder.
 
 1. Start a local MQTT broker listening on port 1883, for example `mosquitto -p 1883`.
